@@ -1,0 +1,24 @@
+{
+  "header_vector": {
+    "input": {
+      "version": 1,
+      "opcode": 1,
+      "flags": 2,
+      "sender_id_hex": "41414141414141414141414141414141",
+      "session_id_hex": "4242424242424242",
+      "seq_no": 1,
+      "nonce_hex": "000102030405060708090a0b",
+      "payload_len": 147,
+      "reserved_hex": "00000000"
+    },
+    "expected_hex": "010100024141414141414141414141414141414142424242424242420000000000000001000102030405060708090a0b0000009300000000"
+  },
+  "quant_int8_vector": {
+    "input_dim": 256,
+    "input_seed": 42,
+    "assertion": "err_l2 <= sqrt(d)/254 * scale AND cos > 0.998"
+  },
+  "audit_binding_vector": {
+    "assertion": "trace.main_mac == main_packet[-16:] AND ref_session_id == main.session_id"
+  }
+}

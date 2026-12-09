@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050816"/>
+      <stop offset="50%" stop-color="#0b1120"/>
+      <stop offset="100%" stop-color="#090d16"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#00f5d4"/>
+      <stop offset="50%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.6" opacity="0.45"/>
+    </pattern>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="360" rx="14" fill="url(#bgGrad)"/>
+  <rect width="1200" height="360" rx="14" fill="url(#grid)"/>
+
+  <!-- Top subtle border accent -->
+  <rect x="0" y="0" width="1200" height="3" rx="1.5" fill="url(#cyanGrad)"/>
+
+  <!-- Title & Subtitle -->
+  <text x="60" y="68" fill="#f8fafc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="34" font-weight="800" letter-spacing="1.5">
+    TRANSLATING NEURALESE
+  </text>
+  <text x="60" y="96" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="2">
+    NACP v0.2 // NUMBER PRECEDES FORM — LATENT-SPACE PROTOCOL FOR AI AGENTS
+  </text>
+
+  <!-- Agent A Node -->
+  <g transform="translate(80, 145)">
+    <rect width="180" height="110" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="90" y="34" text-anchor="middle" fill="#38bdf8" font-family="ui-monospace, monospace" font-size="13" font-weight="700">AGENT A (R³⁸⁴)</text>
+    <text x="90" y="58" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">h_A → W_A → S²⁵⁵</text>
+    <text x="90" y="82" text-anchor="middle" fill="#00f5d4" font-family="ui-monospace, monospace" font-size="11">int8 / int4 + AEAD</text>
+    <circle cx="20" cy="20" r="4" fill="#00f5d4">
+      <animate attributeName="opacity" values="1;0.2;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Agent B Node -->
+  <g transform="translate(940, 145)">
+    <rect width="180" height="110" rx="12" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+    <text x="90" y="34" text-anchor="middle" fill="#818cf8" font-family="ui-monospace, monospace" font-size="13" font-weight="700">AGENT B (R⁷⁶⁸)</text>
+    <text x="90" y="58" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="11">S²⁵⁵ → W_B⁻¹ → h_B</text>
+    <text x="90" y="82" text-anchor="middle" fill="#a5b4fc" font-family="ui-monospace, monospace" font-size="11">cos ≥ 0.9999</text>
+    <circle cx="160" cy="20" r="4" fill="#818cf8">
+      <animate attributeName="opacity" values="0.2;1;0.2" dur="2s" repeatCount="indefinite"/>
+    </circle>
+  </g>
+
+  <!-- Encrypted Neuralese Wire (Agent A -> Agent B) -->
+  <path id="wirePath" d="M 260 200 C 420 155, 780 245, 940 200" fill="none" stroke="url(#cyanGrad)" stroke-width="2.5" stroke-dasharray="8 6">
+    <animate attributeName="stroke-dashoffset" from="28" to="0" dur="1.1s" repeatCount="indefinite"/>
+  </path>
+
+  <!-- Animated Latent Packet Pulse -->
+  <circle r="7" fill="#00f5d4" filter="url(#glow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite">
+      <mpath href="#wirePath"/>
+    </animateMotion>
+  </circle>
+  <circle r="5" fill="#818cf8" filter="url(#glow)">
+    <animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite">
+      <mpath href="#wirePath"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Center Wire Label -->
+  <g transform="translate(465, 142)">
+    <rect width="270" height="44" rx="8" fill="#020617" stroke="#1e293b" stroke-width="1"/>
+    <text x="135" y="19" text-anchor="middle" fill="#f8fafc" font-family="ui-monospace, monospace" font-size="11" font-weight="700">56B HEADER + QUANTIZED VECTOR + 16B MAC</text>
+    <text x="135" y="35" text-anchor="middle" fill="#00f5d4" font-family="ui-monospace, monospace" font-size="10">0 TEXT TOKENS • 10.9× SMALLER • 6.2× FASTER</text>
+  </g>
+
+  <!-- Glass-Box Audit Channel (Downward to Auditor) -->
+  <path id="auditPath" d="M 210 255 L 490 305" fill="none" stroke="url(#amberGrad)" stroke-width="1.8" stroke-dasharray="5 5">
+    <animate attributeName="stroke-dashoffset" from="20" to="0" dur="1.5s" repeatCount="indefinite"/>
+  </path>
+  <circle r="4" fill="#f59e0b" filter="url(#glow)">
+    <animateMotion dur="2.4s" repeatCount="indefinite">
+      <mpath href="#auditPath"/>
+    </animateMotion>
+  </circle>
+
+  <!-- Auditor Node -->
+  <g transform="translate(450, 275)">
+    <rect width="300" height="62" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.4"/>
+    <text x="150" y="24" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="12" font-weight="700">GLASS-BOX AUDITOR (K_audit)</text>
+    <text x="150" y="45" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="10">X25519 Sealed-Box • Signed Codebook • Zero SRK Access</text>
+  </g>
+</svg>
