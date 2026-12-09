@@ -7,7 +7,7 @@
 **A Mathematical, Cryptographic, and Glass-Box Auditable Protocol for Machine-Native Latent Communication**
 
 [![Spec](https://img.shields.io/badge/Spec-v0.1.1%20%2F%20v0.2-00f5d4?style=flat-square)](docs/SPEC-v0.1.md)
-[![Tests](https://img.shields.io/badge/Tests-14%20Passed-10b981?style=flat-square)](tests/)
+[![Tests](https://img.shields.io/badge/Tests-16%20Passed-10b981?style=flat-square)](tests/)
 [![Cipher](https://img.shields.io/badge/AEAD-ChaCha20--Poly1305-38bdf8?style=flat-square)](nacp/crypto.py)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-818cf8?style=flat-square)](pyproject.toml)
 
@@ -121,13 +121,19 @@ Measured directly using [`benchmarks/bench_nacp_vs_json.py`](benchmarks/bench_na
 # 1. Run the two-agent + glass-box auditor simulation
 .\.venv\Scripts\python.exe -m nacp
 
-# 2. Run all 14 conformance, security, TCP transport, and CLI tests
+# 2. Run all 16 conformance, security, TCP transport, adapter, and CLI tests
 .\.venv\Scripts\pytest.exe -v
 
 # 3. Run the NACP vs JSON + Cross-Model Alignment benchmark
 .\.venv\Scripts\python.exe benchmarks\bench_nacp_vs_json.py
 
-# 4. Inspect a raw NACP packet (header-only or decrypted with tx_key)
+# 4. Run the zero-download Embedding Demo (offline | openai | ollama)
+.\.venv\Scripts\python.exe examples\real_embeddings_demo.py --provider offline
+
+# 5. Run the Live Split-Screen Audit Dashboard (Wire vs. Glass-Box Auditor)
+.\.venv\Scripts\python.exe -m nacp.dashboard
+
+# 6. Inspect a raw NACP packet (header-only or decrypted with tx_key)
 .\.venv\Scripts\python.exe -m nacp.cli <HEX_PACKET> --tx-key <HEX_TX_KEY>
 ```
 
@@ -156,9 +162,14 @@ Translating Neuralese/
 │   ├── manifest.py                    # Ed25519-signed CBOR Codebook Manifest
 │   ├── alignment.py                   # Cross-model Procrustes alignment maps
 │   ├── transport.py                   # Length-prefixed asyncio TCP framing
+│   ├── adapters.py                    # Plug-and-play MCP & A2A bridges
+│   ├── embedder.py                    # Offline, OpenAI, & Ollama embedders (0 downloads)
+│   ├── dashboard.py                   # Live Split-Screen Audit Dashboard
 │   ├── cli.py                         # Packet inspector & decoder CLI
 │   └── __main__.py                    # End-to-end 2-agent + auditor simulation
+├── examples/
+│   └── real_embeddings_demo.py        # Text-to-NACP demo (offline | openai | ollama)
 ├── benchmarks/
 │   └── bench_nacp_vs_json.py          # NACP vs JSON + cross-model alignment benchmark
-└── tests/                             # 14 conformance, security, and E2E tests + vectors.json
+└── tests/                             # 16 conformance, security, and E2E tests + vectors.json
 ```
